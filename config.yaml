@@ -1,0 +1,43 @@
+# LiteDF-Active DFDC preprocessing config.
+# Anything marked [fingerprinted] changes shard contents: editing it invalidates
+# existing shards, and build_manifest.py will refuse to mix generations.
+
+# ---- paths ------------------------------------------------------------------
+dfdc_root: /data/dfdc            # contains dfdc_train_part_00 .. _49
+out_root:  /data/litedf_shards
+
+# ---- clip sampling ----------------------------------------------------------
+frame_size: 112                  # [fingerprinted] LiteDF Stage-1 input
+clip_len: 8                      # [fingerprinted] T = 8, manuscript Section 4.3
+frame_stride: 2                  # [fingerprinted] clip spans 15 source frames (~0.5 s @30fps)
+clips_per_video: 4               # [fingerprinted] temporal anchors per video
+seek_enabled: true               # keyframe seek; falls back to linear decode
+
+# ---- face detection ---------------------------------------------------------
+detector: mtcnn                  # [fingerprinted] 'mtcnn' | 'centre' (stub, smoke tests only)
+face_margin: 0.30                # [fingerprinted] bbox expansion each side
+min_face_conf: 0.90              # [fingerprinted]
+allow_box_carry: true            # [fingerprinted] reuse last good box on a missed frame
+detect_batch: 32
+
+# ---- audio ------------------------------------------------------------------
+audio_sr: 16000                  # [fingerprinted]
+audio_window_s: 1.0              # [fingerprinted] window centred on the clip
+n_mfcc: 40                       # [fingerprinted] manuscript Section 4.3
+n_fft: 400                       # [fingerprinted] 25 ms
+hop_length: 160                  # [fingerprinted] 10 ms -> 101 frames per 1 s window
+n_mels: 64                       # [fingerprinted]
+fmin: 20.0                       # [fingerprinted]
+fmax: 7600.0                     # [fingerprinted]
+
+# ---- storage ----------------------------------------------------------------
+jpeg_quality: 92                 # [fingerprinted]
+
+# ---- splits -----------------------------------------------------------------
+val_fraction: 0.10
+test_fraction: 0.10
+split_seed: 1337                 # change only if you want a different partition
+
+# ---- runtime ----------------------------------------------------------------
+workers: 6
+device: cuda

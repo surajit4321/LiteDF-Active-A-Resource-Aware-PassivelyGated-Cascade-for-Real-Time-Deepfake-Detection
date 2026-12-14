@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+title: "LiteDF-Active: A Resource-Aware, Passively-Gated Cascade for Real-Time Deepfake Detection on Common Consumer Devices"
+message: "If you use this software or its results, please cite both the software and the paper."
+type: software
+authors:
+  - family-names: Paul
+    given-names: Surajit
+    email: surajit@nielit.gov.in
+    affiliation: "Department of Electronics and Communication Engineering, National Institute of Technology Meghalaya, India"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TO COMPLETE
+  - family-names: Chakraborty
+    given-names: Angshuman
+    affiliation: "Department of Electronics and Tele-Communication Engineering, Tripura Institute of Technology, Agartala, India"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TO COMPLETE
+  - family-names: Devi
+    given-names: "Bishnulatpam Pushpa"
+    affiliation: "Department of Electronics and Communication Engineering, National Institute of Technology Meghalaya, India"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # TO COMPLETE
+version: 1.0.0
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/surajitpaul/litedf-active"
+keywords:
+  - deepfake detection
+  - resource-constrained inference
+  - multi-modal fusion
+  - active challenge-response
+  - cascade classification
+  - selective prediction
+  - edge intelligence
+abstract: >-
+  LiteDF-Active is a three-stage cascade that couples a 79,300-parameter passive
+  multi-modal deepfake classifier to a confidence-gated active challenge-response
+  fallback. On an 18-part subset of the DeepFake Detection Challenge dataset
+  comprising 136,737 identity-disjoint clips, the passive classifier attains
+  83.10% accuracy, 80.18% balanced accuracy and 0.8872 AUC at the clip level
+  while running at 328.8 frames per second on a single CPU thread. The cascade
+  challenges 6.83% of genuine callers against 100% for unconditional issuance, at
+  a measured cost of 1.13 points of balanced accuracy. The repository contains
+  the complete pipeline, the notebooks that produce every reported number, and
+  the manuscript.
+
+# TO COMPLETE once the paper has a venue and DOI.
+preferred-citation:
+  type: article
+  title: "LiteDF-Active: A Resource-Aware, Passively-Gated Cascade for Real-Time Deepfake Detection on Common Consumer Devices"
+  authors:
+    - family-names: Paul
+      given-names: Surajit
+    - family-names: Chakraborty
+      given-names: Angshuman
+    - family-names: Devi
+      given-names: "Bishnulatpam Pushpa"
+  year: 2026
+  journal: "TO COMPLETE"
+  # volume:
+  # issue:
+  # start:
+  # end:
+  # doi:

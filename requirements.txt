@@ -1,0 +1,26 @@
+# Pinned-by-floor runtime requirements. For a reproducible environment use
+# `pip install -e .` (pyproject.toml is the source of truth); this file exists
+# for environments that expect it.
+
+# --- data half: runs without PyTorch -----------------------------------------
+numpy>=1.24
+opencv-python>=4.8
+pandas>=2.0
+PyYAML>=6.0
+tqdm>=4.64
+matplotlib>=3.6
+
+# --- modelling half ----------------------------------------------------------
+# Install torch FIRST, matched to your CUDA build, then this file:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.0
+torchvision>=0.15
+facenet-pytorch>=2.5.3
+
+# --- notebook workflow -------------------------------------------------------
+jupyterlab>=4.0
+nbformat>=5.9
+ipywidgets>=8.0
+
+# --- system requirement, not installable with pip ----------------------------
+#   ffmpeg + ffprobe on PATH    (apt-get install ffmpeg / brew install ffmpeg)

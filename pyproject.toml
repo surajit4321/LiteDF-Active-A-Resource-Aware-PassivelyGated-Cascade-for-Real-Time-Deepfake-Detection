@@ -1,0 +1,120 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litedf-active"
+version = "1.0.0"
+description = "A resource-aware, passively-gated cascade for real-time deepfake detection on consumer hardware"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Surajit Paul", email = "surajit@nielit.gov.in" },
+    { name = "Angshuman Chakraborty" },
+    { name = "Bishnulatpam Pushpa Devi" },
+]
+keywords = [
+    "deepfake-detection",
+    "multimodal",
+    "cascade",
+    "edge-inference",
+    "selective-prediction",
+    "challenge-response",
+    "dfdc",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+# The data half runs without PyTorch, so the base install stays light.
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "pandas>=2.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.64",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+# Training and evaluation. Install torch yourself first, matched to your CUDA
+# build: https://pytorch.org/get-started/locally/
+torch = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "facenet-pytorch>=2.5.3",
+]
+notebooks = [
+    "jupyterlab>=4.0",
+    "nbformat>=5.9",
+    "ipywidgets>=8.0",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "black>=24.1",
+    "ruff>=0.3",
+]
+full = [
+    "litedf-active[torch,notebooks]",
+]
+
+[project.urls]
+Homepage = "https://github.com/surajitpaul/litedf-active"
+Repository = "https://github.com/surajitpaul/litedf-active"
+Issues = "https://github.com/surajitpaul/litedf-active/issues"
+
+[project.scripts]
+litedf-scan = "scripts.scan_dfdc:main"
+litedf-preprocess = "scripts.preprocess_dfdc:main"
+litedf-manifest = "scripts.build_manifest:main"
+litedf-verify = "scripts.verify_setup:main"
+litedf-check-install = "scripts.check_install:main"
+
+[tool.setuptools]
+packages = ["ldf", "scripts"]
+
+[tool.setuptools.package-data]
+ldf = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: tests that take more than a few seconds",
+    "torch: tests that require PyTorch",
+    "dfdc: tests that require a local copy of the DFDC dataset",
+]
+
+[tool.black]
+line-length = 96
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py39"
+
+[tool.ruff.lint]
+# "UP" (pyupgrade) is deliberately absent. It rewrites typing.Dict to dict and
+# Optional[X] to X | None, which are runtime errors on Python 3.9 — and 3.9 is
+# in requires-python because that is what the lab machines run.
+select = ["E", "F", "W", "I", "B"]
+ignore = [
+    "E501",  # line length is black's job
+    "E702",  # aligned `print(...); call()` pairs in the diagnostic scripts read
+             # as a table and are clearer than the expanded form
+    "B008",  # function call in default argument: used deliberately in config factories
+]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/make_notebooks*.py" = ["E402", "F401"]
